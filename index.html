@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Bent spectrum quiz</title>
+<title>Bent Spectrum quiz</title>
 <meta name="claude:search" content="A free, shareable horseshoe-theory quiz with two modes: foreign policy (Ukraine and Russia, Israel and Palestine, US power, the EU) and economics (pensions, trade, property), plus values questions. True-or-false statements place you on a horseshoe drawn from party polling and sized by share of Western voters, with seven bands and flag-coloured rings. Results give an archetype, a ring-by-ring breakdown and the well-known public figure you are most like, from a roster of fifty placed one per wedge.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -35,7 +35,7 @@ button.go{background:var(--acc);color:var(--accInk);border-color:var(--acc)}
 .modes button[aria-pressed=true]{background:var(--acc);color:var(--accInk)}
 </style>
 <header id="top"><div class="barin">
-  <span class="mark"><svg viewBox="0 0 40 32" aria-hidden="true"><path d="M8 30A14 14 0 1 1 32 30" fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round"/><circle cx="20" cy="16" r="4" fill="#ffcc2f"/></svg>Bent spectrum</span>
+  <span class="mark"><svg viewBox="0 0 40 32" aria-hidden="true"><path d="M8 30A14 14 0 1 1 32 30" fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round"/><circle cx="20" cy="16" r="4" fill="#ffcc2f"/></svg>Bent Spectrum</span>
   <div class="modes" role="group" aria-label="Choose a quiz"><button id="mF" aria-pressed="true">Foreign policy</button><button id="mE" aria-pressed="false">Economics</button></div>
 </div></header>
 
@@ -192,7 +192,7 @@ button.go{background:var(--acc);color:var(--accInk);border-color:var(--acc)}
 </style>
 
 <section id="bands" class="band sec"><div class="wrap">
-  <h2>Seven bands, one bent spectrum</h2>
+  <h2>Seven bands, one Bent Spectrum</h2>
   <p>Each ring is one issue, painted in the colours of the side each part of the spectrum tends to favour. Strong colour means opinion there leans firmly one way; faded colour means it's split. The colours change at different points on different rings, so no two rings look alike. Each band is as wide as its share of Western voters, so the slices are far from equal: the centre-left and centre-right are big, the far left is a sliver, and the right heel is about four times the size of the left one.</p>
   <p class="cap" style="margin:-10px 0 20px">“Western voters” here means voters in the EU, EFTA (Norway, Switzerland, Iceland and Liechtenstein), the Five Eyes (the US, the UK, Canada, Australia and New Zealand) and Ukraine, weighted by population (about 980 million people). Band widths combine party polling across these countries: far left 2%, radical left 5%, progressive 13%, liberal centre 25%, centre-right 26%, national right 24%, far right 5%. Each country's parties are placed in bands by judgment; Japan and South Korea are left out because their party systems don't map onto these rings.</p>
   <div class="bl-list" id="bandList"></div>
@@ -1108,7 +1108,7 @@ function resultText(reddit){
  const ML=r.code==='g'?null:r.code[0]==='b'?mostLike(r.x).n:r.code==='x'?(nearestFringe(r.s)||{}).n:wvFor(r).n;
  const head=r.code==='g'?'Henry George (secret result): free trade, public monopolies and a single tax on land':r.code[0]==='b'?`${BANDS[+r.code[1]].arch} (${BANDS[+r.code[1]].n}), ${Math.round(r.x*100)}% from the left (roughly ${Math.round(r.x*100)}% of Western voters sit to my left), most like ${ML}`:r.code==='x'?`Off the Chart: too contradictory to plot${ML?`, closest mix ${ML}`:''}`:`The Weathervane: not enough of a lean to plot, like ${ML}`;
  const SHORT=MODE==='econ'?[['Spend','Cut'],['Protect','Free trade'],['State','Market'],['Universal','National']]:[['Ukraine','Russia'],['Palestine','Israel'],['Multipolar','NATO'],['EU','Nation'],['Universal','National']];
- const QN=MODE==='econ'?'Bent spectrum (economics)':'Bent spectrum',QU=QUIZ_URL+(MODE==='econ'?'#economics':'');
+ const QN=MODE==='econ'?'Bent Spectrum (economics)':'Bent Spectrum',QU=QUIZ_URL+(MODE==='econ'?'#economics':'');
  const T=reddit?SHORT.map(([a,b])=>({a,b})):[...RINGS,VAL],w=Math.max(...T.map(t=>t.a.length)),N=reddit?16:20;
  const bar=v=>{const k=Math.round((v+1)/2*N);return reddit?'-'.repeat(k)+'O'+'-'.repeat(N-k):'─'.repeat(k)+'●'+'─'.repeat(N-k)};
  const rows=T.map((t,k)=>`${t.a.padEnd(w)}${reddit?' ':'  '}${r.s[k]==null?'(no answer)'.padEnd(N+1):bar(r.s[k])}${reddit?' ':'  '}${t.b}`);
