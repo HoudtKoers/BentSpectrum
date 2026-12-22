@@ -125,6 +125,7 @@ button.go{background:var(--acc);color:var(--accInk);border-color:var(--acc)}
     <button id="retake">Take the quiz</button>
     <button id="figBtn2">See all 50 figures</button>
   </div>
+  <textarea id="copyBox" readonly hidden rows="9" aria-label="Your result, ready to copy"></textarea>
   <p id="tip">To share the picture, share this page's address: it opens straight to this result. Your individual answers are never in it.</p>
 </section>
 
@@ -357,6 +358,8 @@ kbd{font:600 12px/1 "Public Sans",sans-serif;padding:4px 6px;border-radius:6px;b
 .bt .me{width:20px;height:20px;margin:-10px 0 0 -10px;border:2.5px solid var(--bg);box-shadow:0 0 0 1.5px var(--ink)}
 .bt .ex{width:20px;height:20px;margin:-10px 0 0 -10px;border:2.5px solid var(--mute)}
 .acts{margin-top:32px}
+#copyBox{display:block;width:100%;margin-top:14px;padding:12px 14px;border:1.5px solid var(--line);border-radius:14px;background:var(--card);color:var(--ink);font:13px/1.45 ui-monospace,Menlo,Consolas,monospace;resize:vertical}
+#copyBox[hidden]{display:none}
 
 /* sections */
 .sec{border-top:1px solid var(--line);margin-top:clamp(40px,6vw,80px);padding-top:clamp(36px,5vw,64px)}
@@ -1112,12 +1115,19 @@ function resultText(){
  const bar=v=>{const k=Math.round((v+1)/2*N);return '-'.repeat(k)+'O'+'-'.repeat(N-k)};
  const rows=T.map((t,k)=>`${t.a.padEnd(w)} ${r.s[k]==null?'(no answer)'.padEnd(N+1):bar(r.s[k])} ${t.b}`);
  const h=r.code==='g'?'**Henry George** (secret result)':r.code[0]==='b'?`**${BANDS[+r.code[1]].arch}** (${BANDS[+r.code[1]].n}, ${Math.round(r.x*100)}% from the left, roughly ${Math.round(r.x*100)}% of Western voters to my left; most like ${ML})`:r.code==='x'?`**Off the Chart** (too contradictory to plot${ML?`; closest mix ${ML}`:''})`:`**The Weathervane** (not enough of a lean to plot; like ${ML})`;
- return `${QN}: ${h}\n\n`+rows.map(l=>'    '+l).join('\n')+`\n\nTake the quiz: ${QU}\n`
+ return `${QN}: ${h}\n\n`+rows.map(l=>'    '+l).join('\n')+(r.code==='g'?'\n\n**FREE TRADE, FREE LAND, FREE MEN!**':'')+`\n\nTake the quiz: ${QU}\n`
 }
+// Copy: the clipboard API first, then the older copy command, then a selected text box to copy by hand
+// (embedded previews and some in-app browsers block both).
 async function copyResult(btn,label){
  const txt=resultText();if(!txt)return;
- try{await navigator.clipboard.writeText(txt);btn.textContent='Copied'}catch(e){btn.textContent='Copy failed'}
- setTimeout(()=>btn.textContent=label,1800);
+ const box=$('copyBox');box.hidden=true;
+ let ok=false;
+ try{await navigator.clipboard.writeText(txt);ok=true}catch(e){}
+ if(!ok){try{const t=document.createElement('textarea');t.value=txt;t.setAttribute('readonly','');t.style.cssText='position:fixed;top:0;left:-9999px';document.body.appendChild(t);t.select();ok=document.execCommand('copy');t.remove()}catch(e){}}
+ if(ok){btn.textContent='Copied';setTimeout(()=>btn.textContent=label,1800);return}
+ box.value=txt;box.hidden=false;box.focus();box.select();
+ btn.textContent='Copy the text below';setTimeout(()=>btn.textContent=label,4000);
 }
 $('copy').addEventListener('click',()=>copyResult($('copy'),'Copy my result'));
 document.addEventListener('keydown',e=>{
