@@ -1,4 +1,4 @@
-# Bent spectrum
+# Bent Spectrum
 
 A free, shareable horseshoe-theory quiz that doesn't require the Nazi app. Horseshoe theory says the far left and far right bend round until they meet. This quiz draws the "shoe" from real party polling, so it bends where the data bends and stays apart where it doesn't.
 
@@ -7,14 +7,14 @@ A free, shareable horseshoe-theory quiz that doesn't require the Nazi app. Horse
 ## Two quizzes
 
 - **Foreign policy** (36 statements): four rings (Ukraine and Russia, Israel and Palestine, US power and a multipolar world, and the European Union) plus ten values statements.
-- **Economics** (34 statements): three rings (pensions and welfare, trade, and ownership and big business) plus the same ten values statements. Housing showed broad agreement rather than a horseshoe in the polling, so its two divisive questions (rent caps and building more homes) sit in the ownership ring.
+- **Economics** (43 statements): three rings (spending, pensions and welfare; trade; and property and big business) plus the same ten values statements. The spending ring leaves out who pays, because that's where the two ends part company. Answer every question the way a certain 19th-century economist would and you'll find a secret result.
 
 ## How it works
 
 - **Bands.** The shoe is split into seven bands, sized by their share of Western voters: far left 2%, radical left 5%, progressive 13%, liberal centre 25%, centre-right 26%, national right 24%, far right 5%. "Western" means the EU, EFTA, the Five Eyes and Ukraine, weighted by population (about 980 million people).
 - **Rings.** Each ring is a curve of how strongly each part of the spectrum leans on that issue, built from party-level polling (mainly Germany, France, the UK and the US). Colour shows the side favoured; faded colour means opinion is split.
 - **Scoring.** Each answer counts towards one side of a ring. "Unsure" counts as half a vote for the middle. The quiz finds the point on the shoe that best fits your rings and values together.
-- **Results.** You get a band, an archetype, your position (roughly what share of Western voters sit to your left) and a ring-by-ring breakdown. Answers that pull to opposite parts of the shoe come out **Off the Chart**; answers that cancel out or are mostly Unsure come out **The Weathervane**.
+- **Results.** You get a band, an archetype, your position (roughly what share of Western voters sit to your left) and a ring-by-ring breakdown. Answers that pull to opposite parts of the shoe come out **Off the Chart**; answers that contradict each other, such as agreeing with both sides of the same question, or that are mostly Unsure come out **The Weathervane**.
 
 ## Well-known figures
 
