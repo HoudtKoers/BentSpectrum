@@ -133,7 +133,7 @@ button.go{background:var(--acc);color:var(--accInk);border-color:var(--acc)}
   <button class="back" id="figBackTop">← Back</button>
   <h2 class="fh">Fifty figures, one per wedge</h2>
   <p class="fp">Fifty well-known figures, one for each 2% wedge of the shoe. Each is scored as if they had answered every statement the way their public record suggests, run through the same scoring as your answers, then lined up in order from left to right. Where several crowd together, some are nudged into a neighbouring wedge, so each one's own score is shown too. These are our readings of what they have said and done, not polls of them, and politicians move. Rings with no record, such as the EU for most Americans, are left out.</p>
-  <div id="figChart"></div>
+  <div id="figWrap"><div id="figChart"></div><div id="figPop" role="tooltip" hidden></div></div>
   <ol class="fig-list" id="figList"></ol>
   <h3 class="fh2">Off the shoe</h3>
   <p class="fp">If your answers go Off the Chart, you're matched with whichever of these has the mix nearest to yours. Many of them, scored on their own records, still land on the shoe, often right at a heel, which is the horseshoe at work. Their own placements are shown. Weathervanes get Kanye West if their firm answers cancel out, or Count Binface if they keep their options open.</p>
@@ -380,6 +380,19 @@ footer.sec{margin-top:clamp(32px,5vw,56px);font-size:14px}
 #figures .fh{font-size:clamp(30px,4.2vw,48px)}
 #figures .fp{max-width:66ch;font-size:16px}
 #figChart .shoe{max-width:760px}
+#figWrap{position:relative}
+.shoe .fm{cursor:pointer;-webkit-touch-callout:none;user-select:none;-webkit-user-select:none;touch-action:manipulation;outline:none}
+.shoe .fm.sel circle,.shoe .fm:focus-visible circle{fill:var(--ink);stroke:var(--ink)}
+.shoe .fm.sel text,.shoe .fm:focus-visible text{fill:var(--bg)}
+#figPop{position:absolute;z-index:3;width:min(320px,calc(100% - 8px));background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:18px;padding:14px 16px;box-shadow:0 18px 40px -18px rgba(20,22,27,.45)}
+#figPop .ph{display:flex;gap:12px;align-items:center}
+#figPop .av{flex:none;width:44px;height:44px;border-radius:50%;background:var(--ink);color:var(--bg);display:grid;place-items:center;font:800 16px Archivo,sans-serif;font-stretch:110%}
+#figPop img.av{object-fit:cover}
+#figPop b{display:block;font:800 17px/1.2 Archivo,sans-serif;font-stretch:108%}
+#figPop small{color:var(--mute);font-size:13.5px}
+#figPop .pw{font-size:13.5px;font-weight:700;margin:10px 0 4px}
+#figPop p{margin:0 0 6px;font-size:14.5px;color:var(--mute);line-height:1.45}
+#figPop a{font-size:14px}
 .fig-list{gap:0 40px;border-radius:0;overflow:visible}
 @media(min-width:900px){.fig-list{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .fig-list li{background:none;border-top:1px solid var(--line);padding:16px 0}
@@ -405,6 +418,19 @@ footer.sec{margin-top:clamp(32px,5vw,56px);font-size:14px}
  #countLine{order:5}
 }
 @media(max-width:600px){#top{position:static}.barin{gap:8px}}
+/* photos */
+.pic{display:block;object-fit:cover;object-position:50% 15%;background:var(--card);border-radius:12px}
+.fig-list li{grid-template-columns:32px minmax(0,1fr) auto}
+.fig-list .pic{width:84px;height:105px}
+.like{display:flow-root}
+.like .pic{float:right;width:96px;height:120px;margin:0 0 8px 14px}
+.phc{display:block;margin-top:6px;font-size:12.5px;line-height:1.4;color:var(--mute);overflow-wrap:anywhere}
+.fig-list .phc a{font-size:inherit;color:inherit}
+.like .phc{color:inherit;clear:both}
+.like .phc a{font-weight:400}
+#figPop img.av{object-position:50% 15%}
+#figPop .phc,#figPop .phc a{font-size:12px}
+@media(max-width:600px){.fig-list .pic{width:68px;height:85px}.like .pic{width:80px;height:100px}}
 </style>
 
 <script>
@@ -609,7 +635,7 @@ function drawShoe(el,x,state,marks,fixed){
   const f=PHI(x),[nx,ny]=P(ROUT+8,f),[hx,hy]=P(26,f);
   needle=`<line x1="${hx}" y1="${hy}" x2="${nx}" y2="${ny}" stroke="#15171d" stroke-width="8" stroke-linecap="round"/><line x1="${hx}" y1="${hy}" x2="${nx}" y2="${ny}" stroke="#ffd84a" stroke-width="4" stroke-linecap="round"/>`;
  }
- const mk=MK?MK.list.map(m=>{const [mx,my]=P(m.r,m.f),[ax,ay]=P(ROUT+1,m.f);return `<g class="fm${m.on?' on':''}"><line x1="${ax}" y1="${ay}" x2="${mx}" y2="${my}" stroke="#15171d" stroke-width="1.5"/><circle cx="${mx}" cy="${my}" r="10"/><text x="${mx}" y="${(my+4).toFixed(1)}" text-anchor="middle">${m.i}</text></g>`}).join(''):'';
+ const mk=MK?MK.list.map(m=>{const [mx,my]=P(m.r,m.f),[ax,ay]=P(ROUT+1,m.f);return `<g class="fm${m.on?' on':''}" data-k="${m.i-1}" tabindex="0" role="button" aria-label="Figure ${m.i}"><line x1="${ax}" y1="${ay}" x2="${mx}" y2="${my}" stroke="#15171d" stroke-width="1.5"/><circle cx="${mx}" cy="${my}" r="10"/><text x="${mx}" y="${(my+4).toFixed(1)}" text-anchor="middle">${m.i}</text></g>`}).join(''):'';
  const hubFill=state==='off'?'#e8553e':'#ffd84a',hubTxt=state==='plot'?'You':state==='off'?'Off':'?';
  el.innerHTML=`<svg class="shoe" viewBox="${-84-D} ${-22-D} ${608+2*D} ${430+D*1.9}" role="img" aria-label="A horseshoe-shaped spectrum from far left to far right, with ${RINGS.length} coloured rings: ${RINGS.map(R=>R.n).join(', ')}. The two ends bend round and nearly meet at the bottom.">
  ${rings}${ticks}${labels}${rlabels}${mk}${needle}
@@ -711,17 +737,17 @@ function renderResult(r,shared){
  if(plotted){
   const B=BANDS[+r.code[1]];
   $('aBand').textContent=`Your band: ${B.n}`;$('aName').textContent=B.arch;$('aText').textContent=B.t;
-  {const F=mostLike(r.x);$('like').hidden=false;$('like').innerHTML=`Of 50 well-known figures, you're most like <b>${F.n}</b> <small>(${F.p})</small>. <a id="likeAll" role="button" tabindex="0">See all 50 →</a>`;$('likeAll').onclick=()=>showFigures('result')}
+  {const F=mostLike(r.x);$('like').hidden=false;$('like').innerHTML=`${photo(F.n)}Of 50 well-known figures, you're most like <b>${F.n}</b> <small>(${F.p})</small>. <a id="likeAll" role="button" tabindex="0">See all 50 →</a>${credit(F.n)}`;$('likeAll').onclick=()=>showFigures('result')}
   $('pct').textContent=`${Math.round(r.x*100)}% from the left: roughly ${Math.round(r.x*100)}% of Western voters sit to your left${r.given!=null?` · ${r.given} answered`:''}`;
  }else if(r.code==='x'){
-  {const F=nearestFringe(r.s);if(F){$('like').hidden=false;$('like').innerHTML=`Your mix doesn't fit the shoe, but the well-known figure with the closest mix is <b>${F.n}</b> <small>(${F.p})</small>. ${F.w} <a id="likeAll" role="button" tabindex="0">See the figures →</a>`;$('likeAll').onclick=()=>showFigures('result')}else $('like').hidden=true}
+  {const F=nearestFringe(r.s);if(F){$('like').hidden=false;$('like').innerHTML=`${photo(F.n)}Your mix doesn't fit the shoe, but the well-known figure with the closest mix is <b>${F.n}</b> <small>(${F.p})</small>. ${F.w} <a id="likeAll" role="button" tabindex="0">See the figures →</a>${credit(F.n)}`;$('likeAll').onclick=()=>showFigures('result')}else $('like').hidden=true}
   $('aBand').textContent='Your band: none';$('aName').textContent='Off the Chart';
   const names=[...RINGS,VAL].map((T,k)=>{if(r.s[k]==null||r.x==null)return null;const ex=k<K?pred(k,r.x):VX(r.x);return Math.abs(r.s[k]-ex)>=1?(k<K?T.short.replace(' · ',' vs '):'your values'):null}).filter(Boolean);
   const why=names.length>=2?` Your answers on ${names.slice(0,-1).join(', ')} and ${names[names.length-1]} would each put you somewhere else on the shoe.`:'';
   $('aText').textContent="Your strongest views can't all sit at any single point on the shoe."+why+" You might be a true original, a one-person party, or a very committed troll.";
   $('pct').textContent=r.given!=null?`${r.given} answered · too contradictory to plot`:'Too contradictory to plot';
  }else{
-  {const F=wvFor(r);$('like').hidden=false;$('like').innerHTML=`Your weathervane twin: <b>${F.n}</b> <small>(${F.p})</small>. ${F.w}`}
+  {const F=wvFor(r);$('like').hidden=false;$('like').innerHTML=`${photo(F.n)}Your weathervane twin: <b>${F.n}</b> <small>(${F.p})</small>. ${F.w}${credit(F.n)}`}
   $('aBand').textContent='Your band: undecided';$('aName').textContent='The Weathervane';
   $('aText').textContent='Too many Unsures, or answers that cancel each other out, to pin you down. Either you want to read more before deciding, or you are excellent at surviving family dinners.';
   $('pct').textContent='Not enough of a lean to plot';
@@ -828,6 +854,84 @@ function switchTo(m){
 $('mF').addEventListener('click',()=>switchTo('foreign'));
 $('mE').addEventListener('click',()=>switchTo('econ'));
 
+// ---------- photos ----------
+// Folder the photos live in, relative to this page. If a photo isn't there, the folder holding this page is tried too.
+const PHOTO_DIR='Photos/';
+// name: [file, photographer, licence, licence link, source page], from credits.csv
+const PHOTOS={
+"Jeremy Corbyn": ["Jeremy_Corbyn.jpg","Jessica Taylor","CC BY 3.0","https://creativecommons.org/licenses/by/3.0","https://commons.wikimedia.org/wiki/File:Official_portrait_of_Jeremy_Corbyn_MP,_2024_(3x4_cropped).jpg"],
+"Jean-Luc Mélenchon": ["Jean-Luc_Mélenchon.jpg","jlm2017.fr","CC BY 4.0","https://creativecommons.org/licenses/by/4.0","https://commons.wikimedia.org/wiki/File:Jean_Luc_M%C3%A9lenchon_en_mai_2026-_55261894422_(cropped).jpg"],
+"Sahra Wagenknecht": ["Sahra_Wagenknecht.jpg","Original: Superbass ; Derivative work: Nagae Iku","CC BY-SA 4.0","https://creativecommons.org/licenses/by-sa/4.0","https://commons.wikimedia.org/wiki/File:2025-04-29-Sahra_Wagenknecht-Maischberger-3049_(cropped_2).jpg"],
+"Yanis Varoufakis": ["Yanis_Varoufakis.jpg","Olaf Kosinsky","CC BY-SA 3.0 de","https://creativecommons.org/licenses/by-sa/3.0/de/deed.en","https://commons.wikimedia.org/wiki/File:2019-04-13_Yanis_Varoufakis_by_Olaf_Kosinsky-0658_(cropped).jpg"],
+"Zohran Mamdani": ["Zohran_Mamdani.jpg","Dmitryshein","CC BY-SA 4.0","https://creativecommons.org/licenses/by-sa/4.0","https://commons.wikimedia.org/wiki/File:Zohran_Mamdani_05.25.25_(b)_(cropped).jpg"],
+"Alexandria Ocasio-Cortez": ["Alexandria_Ocasio-Cortez.jpg","Franmarie Metzler; U.S. House Office of Photography","Public domain","","https://commons.wikimedia.org/wiki/File:Alexandria_Ocasio-Cortez_Official_Portrait.jpg"],
+"Bernie Sanders": ["Bernie_Sanders.jpg","Anderseidesvik","CC BY-SA 4.0","https://creativecommons.org/licenses/by-sa/4.0","https://commons.wikimedia.org/wiki/File:Bernie_Sanders_February_2026_(cropped).jpg"],
+"Elizabeth Warren": ["Elizabeth_Warren.jpg","Gage Skidmore","CC BY-SA 2.0","https://creativecommons.org/licenses/by-sa/2.0","https://commons.wikimedia.org/wiki/File:Elizabeth_Warren_(49375200863)_(cropped).jpg"],
+"Pedro Sánchez": ["Pedro_Sánchez.jpg","Pool Moncloa/ Carlos Spottorno de las Morenas","Attribution","","https://commons.wikimedia.org/wiki/File:Pedro_S%C3%A1nchez_2026_Portrait_(3x4_cropped).jpg"],
+"Robert Habeck": ["Robert_Habeck.jpg","Harald Krichel","CC BY-SA 4.0","https://creativecommons.org/licenses/by-sa/4.0","https://commons.wikimedia.org/wiki/File:Robert_Habeck_at_the_Frankfurt_Book_Fair_2026-3828.jpg"],
+"Jacinda Ardern": ["Jacinda_Ardern.jpg","Newzild","CC BY-SA 4.0","https://creativecommons.org/licenses/by-sa/4.0","https://commons.wikimedia.org/wiki/File:New_Zealand_Prime_Minister_Jacinda_Ardern_in_2018.jpg"],
+"Raphaël Glucksmann": ["Raphaël_Glucksmann.jpg","European Union 2024 - Source : EP","European Parliament","https://www.europarl.europa.eu/legal-notice/","https://commons.wikimedia.org/wiki/File:1720448398743_20240708_GLUCKSMANN_Raphael_FR_006.jpg"],
+"Barack Obama": ["Barack_Obama.jpg","Official White House Photo by Pete Souza","Public domain","","https://commons.wikimedia.org/wiki/File:President_Barack_Obama.jpg"],
+"Joe Biden": ["Joe_Biden.jpg","Adam Schultz","Public domain","","https://commons.wikimedia.org/wiki/File:Joe_Biden_presidential_portrait.jpg"],
+"Kamala Harris": ["Kamala_Harris.jpg","Lawrence Jackson","Public domain","","https://commons.wikimedia.org/wiki/File:Kamala_Harris_Vice_Presidential_Portrait.jpg"],
+"Keir Starmer": ["Keir_Starmer.jpg","Prime Minister's Office","OGL 3","http://www.nationalarchives.gov.uk/doc/open-government-licence/version/3","https://commons.wikimedia.org/wiki/File:Prime_Minister_Keir_Starmer_Portrait_(cropped).jpg"],
+"Andy Burnham": ["Andy_Burnham.jpg","Prime Minister's Office","OGL 3","http://www.nationalarchives.gov.uk/doc/open-government-licence/version/3","https://commons.wikimedia.org/wiki/File:Prime_Minister_Andy_Burnham_portrait_(cropped).jpg"],
+"Ursula von der Leyen": ["Ursula_von_der_Leyen.jpg","European People's Party","CC BY 2.0","https://creativecommons.org/licenses/by/2.0","https://commons.wikimedia.org/wiki/File:Ursula_von_der_Leyen_2024.jpg"],
+"Emmanuel Macron": ["Emmanuel_Macron.jpg","Nebojša Tejić","Public domain","","https://commons.wikimedia.org/wiki/File:Emmanuel_Macron_2025_(cropped).jpg"],
+"Olaf Scholz": ["Olaf_Scholz.jpg","Lula Oficial","CC BY-SA 2.0","https://creativecommons.org/licenses/by-sa/2.0","https://commons.wikimedia.org/wiki/File:Olaf_Scholz_September_2024.jpg"],
+"Mark Carney": ["Mark_Carney.jpg","Bryan Berlin","CC BY-SA 4.0","https://creativecommons.org/licenses/by-sa/4.0","https://commons.wikimedia.org/wiki/File:Mark_Carney_Argentina_v_Spain_19_July_2026-303_(3x4_close_up_cropped).jpg"],
+"Justin Trudeau": ["Justin_Trudeau.jpg","Justin Trudeau – Prime Minister of Canada","CC BY 3.0","https://creativecommons.org/licenses/by/3.0","https://commons.wikimedia.org/wiki/File:Prime_Minister_Trudeau%27s_message_on_Christmas_2023_(0m29s)_(cropped).jpg"],
+"Anthony Albanese": ["Anthony_Albanese.jpg","Australian Government","CC BY 4.0","https://creativecommons.org/licenses/by/4.0","https://commons.wikimedia.org/wiki/File:Anthony_Albanese_portrait_(re-crop).jpg"],
+"Volodymyr Zelensky": ["Volodymyr_Zelenskyy.jpg","Press Service of the President of Ukraine","CC BY 4.0","https://creativecommons.org/licenses/by/4.0","https://commons.wikimedia.org/wiki/File:Volodymyr_Zelensky_2022_official_portrait_(cropped).jpg"],
+"Donald Tusk": ["Donald_Tusk.jpg","Gov.pl","CC BY 3.0 pl","https://creativecommons.org/licenses/by/3.0/pl/deed.en","https://commons.wikimedia.org/wiki/File:Donald_Tusk_2025_(2).jpg"],
+"Mark Rutte": ["Mark_Rutte.jpg","Foreign, Commonwealth & Development Office","CC BY 4.0","https://creativecommons.org/licenses/by/4.0","https://commons.wikimedia.org/wiki/File:Mark_Rutte_NATO_Secretary_General_2026_(cropped).jpg"],
+"Kaja Kallas": ["Kaja_Kallas.jpg","Aurore Martignoni / European Union","CC BY 4.0","https://creativecommons.org/licenses/by/4.0","https://commons.wikimedia.org/wiki/File:Kaja_Kallas,_High_Representative_of_the_Union,_and_Vice-President_of_the_European_Commission_(3x4_cropped).jpg"],
+"Friedrich Merz": ["Friedrich_Merz.jpg","Steffen Prößdorf","CC BY-SA 4.0","https://creativecommons.org/licenses/by-sa/4.0","https://commons.wikimedia.org/wiki/File:2024-08-21_Friedrich_Merz_in_Erfurt_2024_STP_3041_by_Stepro_(3x4_cropped).jpg"],
+"Mitt Romney": ["Mitt_Romney.jpg","United States Congress","Public domain","","https://commons.wikimedia.org/wiki/File:Mitt_Romney_official_US_Senate_portrait.jpg"],
+"Nikki Haley": ["Nikki_Haley.jpg","United States Department of State","Public domain","","https://commons.wikimedia.org/wiki/File:Nikki_Haley_official_photo.jpg"],
+"Boris Johnson": ["Boris_Johnson.jpg","Ben Shread","OGL 3","http://www.nationalarchives.gov.uk/doc/open-government-licence/version/3","https://commons.wikimedia.org/wiki/File:Boris_Johnson_official_portrait_(cropped).jpg"],
+"Kemi Badenoch": ["Kemi_Badenoch.jpg","Roger Harris","CC BY 3.0","https://creativecommons.org/licenses/by/3.0","https://commons.wikimedia.org/wiki/File:Official_portrait_of_Kemi_Badenoch_MP,_2024_(3x4_cropped).jpg"],
+"Liz Truss": ["Liz_Truss.jpg","Prime Minister's Office","OGL 3","http://www.nationalarchives.gov.uk/doc/open-government-licence/version/3","https://commons.wikimedia.org/wiki/File:Official_portrait_of_Liz_Truss_(3x4_cropped_b).jpg"],
+"Giorgia Meloni": ["Giorgia_Meloni.jpg","Governo Italiano","CC BY 3.0 it","https://creativecommons.org/licenses/by/3.0/it/deed.en","https://commons.wikimedia.org/wiki/File:Giorgia_Meloni_Official_2024_(cropped).jpg"],
+"Pierre Poilievre": ["Pierre_Poilievre.jpg","Humberland","CC0","http://creativecommons.org/publicdomain/zero/1.0/deed.en","https://commons.wikimedia.org/wiki/File:Pierre_Poilievre_in_2023_(edited).jpg"],
+"Marco Rubio": ["Marco_Rubio.jpg","U.S. Department of State","Public domain","","https://commons.wikimedia.org/wiki/File:Official_portrait_of_Secretary_Marco_Rubio_(cropped)(2).jpg"],
+"Peter Dutton": ["Peter_Dutton.jpg","Presidential Communications Office","Public domain","","https://commons.wikimedia.org/wiki/File:Peter_Dutton-2024.jpg"],
+"JD Vance": ["JD_Vance.jpg","Emily J. Higgins","Public domain","","https://commons.wikimedia.org/wiki/File:March_2026_Official_Vice_Presidential_Portrait_of_JD_Vance_(medium_crop)_(2).jpg"],
+"Donald Trump": ["Donald_Trump.jpg","Daniel Torok","Public domain","","https://commons.wikimedia.org/wiki/File:Official_Presidential_Portrait_of_President_Donald_J._Trump_(2025).jpg"],
+"Nigel Farage": ["Nigel_Farage.jpg","Laurie Noble","CC BY 3.0","https://creativecommons.org/licenses/by/3.0","https://commons.wikimedia.org/wiki/File:Official_portrait_of_Nigel_Farage_MP_(3x4_cropped).jpg"],
+"Geert Wilders": ["Geert_Wilders.jpg","Vox España","CC0","http://creativecommons.org/publicdomain/zero/1.0/deed.en","https://commons.wikimedia.org/wiki/File:Cumbre_de_Madrid_8_de_Febrero_-_54314677909_(cropped).jpg"],
+"Matteo Salvini": ["Matteo_Salvini.jpg","European Commission (Elisabetta Villa)","CC BY 4.0","https://creativecommons.org/licenses/by/4.0","https://commons.wikimedia.org/wiki/File:Matteo_Salvini_2023_(cropped).jpg"],
+"Jordan Bardella": ["Jordan_Bardella.jpg","European Union","European Parliament","https://www.europarl.europa.eu/legal-notice/","https://commons.wikimedia.org/wiki/File:MEP_Jordan_Bardella.jpg"],
+"Santiago Abascal": ["Santiago_Abascal.jpg","Vox España","CC0","http://creativecommons.org/publicdomain/zero/1.0/deed.en","https://commons.wikimedia.org/wiki/File:Santiago_Abascal_debate_electoral_2026_(cropped_2).jpg"],
+"Jimmie Åkesson": ["Jimmie_Åkesson.jpg","Bene Riobó","CC BY-SA 4.0","https://creativecommons.org/licenses/by-sa/4.0","https://commons.wikimedia.org/wiki/File:Jimmie_%C3%85kesson_Almedalen_2026.jpg"],
+"Robert Fico": ["Robert_Fico.jpg","Europäische Kommission - Audiovisueller Dienst, CE - Service audiovisuel, Alex Halada, EC - Audiovisual Service, FACTSTORY","CC BY 4.0","https://creativecommons.org/licenses/by/4.0","https://commons.wikimedia.org/wiki/File:Robert_Fico_in_2026.02.11_(P-068857-00-12)_(cropped).jpg"],
+"Marine Le Pen": ["Marine_Le_Pen.jpg","Vox España","CC0","http://creativecommons.org/publicdomain/zero/1.0/deed.en","https://commons.wikimedia.org/wiki/File:Marine_Le_Pen_2025_(3x4_cropped).jpg"],
+"Viktor Orbán": ["Viktor_Orbán.jpg","Vox España","CC0","http://creativecommons.org/publicdomain/zero/1.0/deed.en","https://commons.wikimedia.org/wiki/File:Viktor_Orb%C3%A1n_8_de_Febrero_(3x4_cropped).jpg"],
+"Alice Weidel": ["Alice_Weidel.jpg","Elekes Andor","CC BY 4.0","https://creativecommons.org/licenses/by/4.0","https://commons.wikimedia.org/wiki/File:Alice_Weidel_in_2025_(cropped).jpg"],
+"Tucker Carlson": ["Tucker_Carlson.jpg","Gage Skidmore from Surprise, AZ, United States of America","CC BY-SA 4.0","https://creativecommons.org/licenses/by-sa/4.0","https://commons.wikimedia.org/wiki/File:Tucker_Carlson_(54670577849)_(cropped_2).jpg"],
+"George Galloway": ["George_Galloway.jpg","UK Parliament","CC BY 3.0","https://creativecommons.org/licenses/by/3.0","https://commons.wikimedia.org/wiki/File:Official_portrait_of_George_Galloway_MP_2024_crop_2_(cropped).jpg"],
+"Lyndon LaRouche": ["Lyndon_LaRouche.jpg","Oregon Secretary of State, distributed to voters without a copyright notice","Public domain","","https://commons.wikimedia.org/wiki/File:LaRouche_1988_(filter).jpg"],
+"Alex Jones": ["Alex_Jones.jpg","Gage Skidmore from Surprise, AZ, United States of America","CC BY-SA 2.0","https://creativecommons.org/licenses/by-sa/2.0","https://commons.wikimedia.org/wiki/File:Jones,_Alex_(2024).jpg"],
+"Robert F. Kennedy Jr.": ["Robert_F_Kennedy_Jr.jpg","U.S. Department of Health and Human Services","Public domain","","https://commons.wikimedia.org/wiki/File:Robert_F._Kennedy_Jr.,_official_portrait_(2025)_(cropped_3-4)_(b).jpg"],
+"Tulsi Gabbard": ["Tulsi_Gabbard.jpg","Office of the Director of National Intelligence","Public domain","","https://commons.wikimedia.org/wiki/File:Director_Tulsi_Gabbard_Official_Portrait.jpg"],
+"Beppe Grillo": ["Beppe_Grillo.jpg","Giuseppe Favia","CC BY-SA 2.0","https://creativecommons.org/licenses/by-sa/2.0","https://commons.wikimedia.org/wiki/File:Beppe_Grillo_3.jpg"],
+"Jill Stein": ["Jill_Stein.jpg","Gage Skidmore","CC BY-SA 3.0","https://creativecommons.org/licenses/by-sa/3.0","https://commons.wikimedia.org/wiki/File:Jill_Stein_by_Gage_Skidmore_3.jpg"],
+"Gerhard Schröder": ["Gerhard_Schröder.jpg","Пресс-служба Президента Республики Казахстан","CC BY 4.0","https://creativecommons.org/licenses/by/4.0","https://commons.wikimedia.org/wiki/File:%D0%93%D0%B5%D1%80%D1%85%D0%B0%D1%80%D0%B4_%D0%A8%D1%80%D0%B5%D0%B4%D0%B5%D1%80_(05-12-2019)_(cropped).jpg"],
+"Dominique de Villepin": ["Dominique_de_Villepin.jpg","Marie-Lan Nguyen","CC BY 2.5","https://creativecommons.org/licenses/by/2.5","https://commons.wikimedia.org/wiki/File:Launch_Republique_Solidaire_2010-06-19_n05_(cropped).jpg"],
+"Jacques Cheminade": ["Jacques_Cheminade.jpg","Fabienkhan","CC BY-SA 2.5","https://creativecommons.org/licenses/by-sa/2.5","https://commons.wikimedia.org/wiki/File:Jacques_cheminade_22102209_(cropped).jpg"],
+"Kanye West": ["Kanye_West.jpg","David Shankbone","Public domain","","https://commons.wikimedia.org/wiki/File:Kanye_West_at_the_2009_Tribeca_Film_Festival_(crop_2).jpg"],
+"Count Binface": ["Count_Binface.jpg","Jpdfive","CC BY-SA 4.0","https://creativecommons.org/licenses/by-sa/4.0","https://commons.wikimedia.org/wiki/File:Count_Binface_(portrait_crop).jpg"]
+};
+const esc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const photo=n=>PHOTOS[n]?`<img class="pic" src="${PHOTO_DIR}${encodeURIComponent(PHOTOS[n][0])}" data-n="${esc(n)}" alt="${esc(n)}" loading="lazy">`:'';
+const credit=n=>{const c=PHOTOS[n];if(!c)return '';const [,by,lic,lu,src]=c;
+ return `<small class="phc" data-n="${esc(n)}">Photo: <a href="${esc(src)}" target="_blank" rel="noopener">${esc(by||'Wikimedia Commons')}</a>${lic?', '+(lu?`<a href="${esc(lu)}" target="_blank" rel="noopener">${esc(lic)}</a>`:esc(lic)):''}</small>`};
+document.addEventListener('error',e=>{const im=e.target;if(!im.classList||!im.classList.contains('pic'))return;
+ const n=im.dataset.n;
+ if(!im.dataset.retry){im.dataset.retry='1';im.src=encodeURIComponent(PHOTOS[n][0]);return}
+ const box=im.closest('li,.like');im.remove();box?.querySelector('.phc')?.remove();
+},true);
+
 // ---------- well-known figures ----------
 // s: how each figure would score on each ring and the values (-1 = first side, +1 = second side),
 // read from their public record statement by statement. null = no record on that ring.
@@ -860,17 +964,51 @@ function renderFigures(){
  const L=wedges(),me=figFrom==='result'&&R0&&R0.code[0]==='b'?R0.x:null,mine=me!=null?mostLike(me).i:-1;
  drawShoe($('figChart'),me,me!=null?'plot':'intro',L.map(f=>({x:(f.i+.5)/50,i:f.i+1,on:f.i===mine})),true);
  $('figList').innerHTML=L.map(f=>{const w=f.i*2,b=BANDS[bandOf((f.i+.5)/50)];
-  return `<li id="fig${f.i}"${f.i===mine?' class="me"':''}><span class="num">${f.i+1}</span><div><h3>${f.n}<small>${f.p}</small></h3><div class="where">${w}–${w+2}% · ${b.n}<span class="own"> · own score ${Math.round(f.x*100)}%</span></div><p>${f.w} <a href="${f.u}" target="_blank" rel="noopener">Source</a></p></div></li>`}).join('');
+  return `<li id="fig${f.i}"${f.i===mine?' class="me"':''}><span class="num">${f.i+1}</span><div><h3>${f.n}<small>${f.p}</small></h3><div class="where">${w}–${w+2}% · ${b.n}<span class="own"> · own score ${Math.round(f.x*100)}%</span></div><p>${f.w} <a href="${f.u}" target="_blank" rel="noopener">Source</a></p>${credit(f.n)}</div>${photo(f.n)}</li>`}).join('');
+}
+// Pop-up card for a numbered marker: hover with a mouse, press and hold on touch, or focus with the keyboard.
+function figPopup(){
+ const wrap=$('figWrap'),pop=$('figPop'),L=wedges();let hold=null,cur=-1;
+ const ini=n=>n.replace(/\(.*?\)/g,'').split(/\s+/).filter(w=>/^[A-ZÀ-Ý]/.test(w)).map(w=>w[0]).join('').slice(0,2);
+ const showFor=g=>{
+  const k=+g.dataset.k,f=L[k];if(!f)return;cur=k;
+  const w=f.i*2,b=BANDS[bandOf((f.i+.5)/50)];
+  pop.innerHTML=`<div class="ph"><span class="av">${ini(f.n)}</span><div><b>${f.n}</b><small>${f.p}</small></div></div><div class="pw">${w}–${w+2}% · ${b.n} · own score ${Math.round(f.x*100)}%</div><p>${f.w}</p><a href="${f.u}" target="_blank" rel="noopener">Source</a>${credit(f.n)}`;
+  pop.hidden=false;
+  {const av=pop.querySelector('.av'),file=PHOTOS[f.n]&&encodeURIComponent(PHOTOS[f.n][0]),tries=f.img?[f.img]:file?[PHOTO_DIR+file,file]:[];let t=0;
+   const im=new Image();im.alt='';im.className='av';
+   im.onload=()=>{if(cur===k&&av.isConnected)av.replaceWith(im)};
+   im.onerror=()=>{if(++t<tries.length)im.src=tries[t];else if(cur===k)pop.querySelector('.phc')?.remove()};
+   if(tries.length)im.src=tries[0];}
+  const c=g.querySelector('circle').getBoundingClientRect(),r=wrap.getBoundingClientRect(),pw=pop.offsetWidth,ph=pop.offsetHeight;
+  let x=c.left-r.left+c.width/2-pw/2,y=c.top-r.top-ph-12;
+  x=Math.max(0,Math.min(r.width-pw,x));if(y<0)y=c.bottom-r.top+12;
+  pop.style.left=x+'px';pop.style.top=y+'px';
+  wrap.querySelectorAll('.fm.sel').forEach(e=>e.classList.remove('sel'));g.classList.add('sel');
+ };
+ const hide=()=>{pop.hidden=true;cur=-1;wrap.querySelectorAll('.fm.sel').forEach(e=>e.classList.remove('sel'))};
+ wrap.querySelectorAll('.fm').forEach(g=>{
+  g.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse')showFor(g)});
+  g.addEventListener('pointerleave',e=>{if(e.pointerType==='mouse'&&!pop.matches(':hover'))setTimeout(()=>{if(!pop.matches(':hover')&&!g.matches(':hover'))hide()},120)});
+  g.addEventListener('pointerdown',e=>{if(e.pointerType!=='mouse'){clearTimeout(hold);hold=setTimeout(()=>showFor(g),350)}});
+  g.addEventListener('pointerup',e=>{if(e.pointerType!=='mouse'){clearTimeout(hold);showFor(g)}});
+  g.addEventListener('pointercancel',()=>clearTimeout(hold));
+  g.addEventListener('contextmenu',e=>e.preventDefault());
+  g.addEventListener('focus',()=>showFor(g));
+  g.addEventListener('keydown',e=>{if(e.key==='Escape')hide()});
+ });
+ pop.onpointerleave=e=>{if(e.pointerType==='mouse')hide()};
+ document.addEventListener('pointerdown',e=>{if(!pop.hidden&&!e.target.closest('#figPop,.fm'))hide()});
 }
 function renderFringe(){
  const me=figFrom==='result'&&R0?R0:null;
  const mine=me?(me.code==='x'?(nearestFringe(me.s)||{}).n:me.code==='w'?wvFor(me).n:null):null;
  const own=f=>{const s=(MODE==='econ'?f.e:f.f).concat([f.v]),n=s.map((v,k)=>v==null?0:NR[k]),c=classify(s,n,n.reduce((a,b)=>a+b,0),n);
   return c.code[0]==='b'?`On their own record: ${BANDS[+c.code[1]].n}, ${Math.round(c.x*100)}% from the left`:c.code==='x'?'On their own record: Off the Chart':'On their own record: not enough of a lean to plot'};
- const li=(f,where,i)=>`<li${f.n===mine?' class="me"':''}><span class="num off">${i}</span><div><h3>${f.n}<small>${f.p}</small></h3><div class="where">${where}</div><p>${f.w} <a href="${f.u}" target="_blank" rel="noopener">Source</a></p></div></li>`;
+ const li=(f,where,i)=>`<li${f.n===mine?' class="me"':''}><span class="num off">${i}</span><div><h3>${f.n}<small>${f.p}</small></h3><div class="where">${where}</div><p>${f.w} <a href="${f.u}" target="_blank" rel="noopener">Source</a></p>${credit(f.n)}</div>${photo(f.n)}</li>`;
  $('fringeList').innerHTML=FRINGE.map((f,i)=>li(f,own(f),'?')).join('')+li(WVANE.kanye,'Weathervane: firm answers that cancel out','~')+li(WVANE.binface,'Weathervane: too few firm answers','~');
 }
-function showFigures(from,noScroll){figFrom=from;renderFigures();renderFringe();show('figures');try{history.replaceState(null,'',location.pathname+location.search+(MODE==='econ'?'#economics-figures':'#figures'))}catch(e){}if(!noScroll)$('figures').scrollIntoView?.({block:'start'})}
+function showFigures(from,noScroll){figFrom=from;renderFigures();renderFringe();figPopup();show('figures');try{history.replaceState(null,'',location.pathname+location.search+(MODE==='econ'?'#economics-figures':'#figures'))}catch(e){}if(!noScroll)$('figures').scrollIntoView?.({block:'start'})}
 $('figBtn').addEventListener('click',()=>showFigures('intro'));
 $('figBtn2').addEventListener('click',()=>showFigures('result'));
 ['figBack','figBackTop'].forEach(id=>$(id).addEventListener('click',()=>{try{history.replaceState(null,'',location.pathname+location.search+(MODE==='econ'?'#economics':''))}catch(e){}if(figFrom==='result'&&R0){show('result')}else show('intro')}));
