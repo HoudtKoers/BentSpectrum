@@ -132,7 +132,7 @@ button.go{background:var(--acc);color:var(--accInk);border-color:var(--acc)}
 <section id="figures" hidden>
   <button class="back" id="figBackTop">← Back</button>
   <h2 class="fh">Fifty figures, one per wedge</h2>
-  <p class="fp">Fifty well-known figures, one for each 2% wedge of the shoe. Each is scored as if they had answered every statement the way their public record suggests, run through the same scoring as your answers, then lined up in order from left to right. Where several crowd together, some are nudged into a neighbouring wedge, so each one's own score is shown too. These are our readings of what they have said and done, not polls of them, and politicians move. Rings with no record, such as the EU for most Americans, are left out.</p>
+  <p class="fp">Fifty well-known figures, one for each 2% wedge of the shoe. Each is scored as if they had answered every statement the way their public record suggests, run through the same scoring as your answers, then lined up in order from left to right. Where several crowd together, some are nudged into a neighbouring wedge. These are our readings of what they have said and done, not polls of them, and politicians move. Rings with no record, such as the EU for most Americans, are left out.</p>
   <div id="figWrap"><div id="figChart"></div><div id="figPop" role="tooltip" hidden></div></div>
   <ol class="fig-list" id="figList"></ol>
   <h3 class="fh2">Off the shoe</h3>
@@ -159,7 +159,7 @@ button.go{background:var(--acc);color:var(--accInk);border-color:var(--acc)}
 .fig-list .why{grid-column:2}
 .fh2{font-size:clamp(20px,3.4vw,26px);margin:28px 0 0}
 .fig-list li.me{outline:3px solid var(--acc);outline-offset:-3px}
-.fig-list .own{font-weight:600;color:var(--mute)}
+
 .shoe .fm.on circle{fill:#ffd84a}
 .like{margin:14px 0 0;padding:12px 14px;border-radius:12px;background:var(--bg);font-size:16px}
 .like b{font-size:18px}
@@ -964,7 +964,7 @@ function renderFigures(){
  const L=wedges(),me=figFrom==='result'&&R0&&R0.code[0]==='b'?R0.x:null,mine=me!=null?mostLike(me).i:-1;
  drawShoe($('figChart'),me,me!=null?'plot':'intro',L.map(f=>({x:(f.i+.5)/50,i:f.i+1,on:f.i===mine})),true);
  $('figList').innerHTML=L.map(f=>{const w=f.i*2,b=BANDS[bandOf((f.i+.5)/50)];
-  return `<li id="fig${f.i}"${f.i===mine?' class="me"':''}><span class="num">${f.i+1}</span><div><h3>${f.n}<small>${f.p}</small></h3><div class="where">${w}–${w+2}% · ${b.n}<span class="own"> · own score ${Math.round(f.x*100)}%</span></div><p>${f.w} <a href="${f.u}" target="_blank" rel="noopener">Source</a></p>${credit(f.n)}</div>${photo(f.n)}</li>`}).join('');
+  return `<li id="fig${f.i}"${f.i===mine?' class="me"':''}><span class="num">${f.i+1}</span><div><h3>${f.n}<small>${f.p}</small></h3><div class="where">${w}–${w+2}% · ${b.n}</div><p>${f.w} <a href="${f.u}" target="_blank" rel="noopener">Source</a></p>${credit(f.n)}</div>${photo(f.n)}</li>`}).join('');
 }
 // Pop-up card for a numbered marker: hover with a mouse, press and hold on touch, or focus with the keyboard.
 function figPopup(){
@@ -973,7 +973,7 @@ function figPopup(){
  const showFor=g=>{
   const k=+g.dataset.k,f=L[k];if(!f)return;cur=k;
   const w=f.i*2,b=BANDS[bandOf((f.i+.5)/50)];
-  pop.innerHTML=`<div class="ph"><span class="av">${ini(f.n)}</span><div><b>${f.n}</b><small>${f.p}</small></div></div><div class="pw">${w}–${w+2}% · ${b.n} · own score ${Math.round(f.x*100)}%</div><p>${f.w}</p><a href="${f.u}" target="_blank" rel="noopener">Source</a>${credit(f.n)}`;
+  pop.innerHTML=`<div class="ph"><span class="av">${ini(f.n)}</span><div><b>${f.n}</b><small>${f.p}</small></div></div><div class="pw">${w}–${w+2}% · ${b.n}</div><p>${f.w}</p><a href="${f.u}" target="_blank" rel="noopener">Source</a>${credit(f.n)}`;
   pop.hidden=false;
   {const av=pop.querySelector('.av'),file=PHOTOS[f.n]&&encodeURIComponent(PHOTOS[f.n][0]),tries=f.img?[f.img]:file?[PHOTO_DIR+file,file]:[];let t=0;
    const im=new Image();im.alt='';im.className='av';
