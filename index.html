@@ -126,6 +126,7 @@ button.go{background:var(--acc);color:var(--accInk);border-color:var(--acc)}
 </section>
 
 <section id="figures" hidden>
+  <div class="acts" style="margin:0 0 12px"><button id="figBackTop">← Back</button></div>
   <h2 class="fh">Fifty figures, one per wedge</h2>
   <p class="fp">Fifty well-known figures, one for each 2% wedge of the shoe. Each is scored as if they had answered every statement the way their public record suggests, run through the same scoring as your answers, then lined up in order from left to right. Where several crowd together, some are nudged into a neighbouring wedge, so each one's own score is shown too. These are our readings of what they have said and done, not polls of them, and politicians move. Rings with no record, such as the EU for most Americans, are left out.</p>
   <div id="figChart"></div>
@@ -731,7 +732,7 @@ function renderFringe(){
 function showFigures(from,noScroll){figFrom=from;renderFigures();renderFringe();show('figures');try{history.replaceState(null,'',location.pathname+location.search+(MODE==='econ'?'#economics-figures':'#figures'))}catch(e){}if(!noScroll)$('figures').scrollIntoView?.({block:'start'})}
 $('figBtn').addEventListener('click',()=>showFigures('intro'));
 $('figBtn2').addEventListener('click',()=>showFigures('result'));
-$('figBack').addEventListener('click',()=>{try{history.replaceState(null,'',location.pathname+location.search+(MODE==='econ'?'#economics':''))}catch(e){}if(figFrom==='result'&&R0){show('result')}else show('intro')});
+['figBack','figBackTop'].forEach(id=>$(id).addEventListener('click',()=>{try{history.replaceState(null,'',location.pathname+location.search+(MODE==='econ'?'#economics':''))}catch(e){}if(figFrom==='result'&&R0){show('result')}else show('intro')}));
 
 $('start').addEventListener('click',()=>{S.i=0;S.ans=Array(Q.length).fill(null);show('quiz');renderQ()});
 $('aT').addEventListener('click',()=>answer('t'));
