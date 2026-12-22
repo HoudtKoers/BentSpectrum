@@ -385,6 +385,9 @@ footer.sec{margin-top:clamp(32px,5vw,56px);font-size:14px}
 #figures .fp{max-width:66ch;font-size:16px}
 #figChart .shoe{max-width:760px}
 #figWrap{position:relative}
+.key{display:flex;justify-content:center;flex-wrap:wrap;gap:6px 18px;margin:6px 0 0;font-size:14px;font-weight:600;color:var(--mute)}
+.key span{display:inline-flex;align-items:center;gap:7px}
+.key i{width:22px;height:12px;border-radius:3px;display:inline-block}
 .shoe .fm{cursor:pointer;-webkit-touch-callout:none;user-select:none;-webkit-user-select:none;touch-action:manipulation;outline:none}
 .shoe .fm.sel circle,.shoe .fm:focus-visible circle{fill:var(--ink);stroke:var(--ink)}
 .shoe .fm.sel text,.shoe .fm:focus-visible text{fill:var(--bg)}
@@ -658,7 +661,7 @@ function drawShoe(el,x,state,marks,fixed){
  <circle cx="${CX}" cy="${CY}" r="26" fill="${hubFill}" stroke="#15171d" stroke-width="2.5"/>
  <text class="hub" x="${CX}" y="${CY+5}" text-anchor="middle">${hubTxt}</text>
  <text x="${CX}" y="${398+D*1.75}" text-anchor="middle">← the two ends almost meet here →</text>
- </svg>`;
+ </svg>${MODE==='econ'?'<div class="key" aria-hidden="true"><span><i style="background:#138986"></i>Interventionist</span><span><i style="background:#c9cdd3"></i>Split</span><span><i style="background:#e8962e"></i>Free market</span></div>':''}`;
 }
 
 // Marker placement: numbered dots just outside the rings, stacked outwards where they crowd.
