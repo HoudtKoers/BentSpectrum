@@ -743,7 +743,7 @@ $('retake').addEventListener('click',()=>{
  try{history.replaceState(null,'',location.pathname+location.search+(MODE==='econ'?'#economics':''))}catch(e){}
  S.i=0;S.ans=Array(Q.length).fill(null);renderBandList(-1);show('quiz');renderQ();
 });
-const QUIZ_URL='https://claude.ai/artifact/4RvuY5gRqYJiqCGUk1pEkF';
+const QUIZ_URL='https://houdtkoers.github.io/BentSpectrum/';
 function resultText(reddit){
  const r=R0;if(!r)return '';
  const ML=r.code[0]==='b'?mostLike(r.x).n:r.code==='x'?(nearestFringe(r.s)||{}).n:wvFor(r).n;
