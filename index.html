@@ -122,11 +122,10 @@ button.go{background:var(--acc);color:var(--accInk);border-color:var(--acc)}
   <div class="bd" id="breakdown"></div>
   <div class="acts">
     <button class="go" id="copy">Copy my result</button>
-    <button id="copyReddit">Copy for Reddit</button>
     <button id="retake">Take the quiz</button>
     <button id="figBtn2">See all 50 figures</button>
   </div>
-  <p id="tip">To share the picture, use this page's Share button: the link opens straight to this result. Your individual answers are never in it.</p>
+  <p id="tip">To share the picture, share this page's address: it opens straight to this result. Your individual answers are never in it.</p>
 </section>
 
 <section id="figures" hidden>
@@ -802,7 +801,7 @@ function renderResult(r,shared){
   $('pct').textContent='Not enough of a lean to plot';
  }
  $('breakdown').innerHTML=breakdownHTML(r.s,r.n||Array(K+1).fill(1),r.x,plotted);
- $('shared').hidden=!shared;$('copy').hidden=!!shared;$('copyReddit').hidden=!!shared;$('tip').hidden=!!shared;
+ $('shared').hidden=!shared;$('copy').hidden=!!shared;$('tip').hidden=!!shared;
  $('retake').textContent=shared?'Take the quiz yourself':'Retake the quiz';
  renderBandList(plotted?+r.code[1]:-1);
  if(!shared){
@@ -1103,25 +1102,24 @@ $('retake').addEventListener('click',()=>{
  S.i=0;S.ans=Array(Q.length).fill(null);renderBandList(-1);show('quiz');renderQ();
 });
 const QUIZ_URL='https://houdtkoers.github.io/BentSpectrum/';
-function resultText(reddit){
+// The copied result is formatted for Reddit: bold headline, then a code block of bars.
+function resultText(){
  const r=R0;if(!r)return '';
  const ML=r.code==='g'?null:r.code[0]==='b'?mostLike(r.x).n:r.code==='x'?(nearestFringe(r.s)||{}).n:wvFor(r).n;
- const head=r.code==='g'?'Henry George (secret result): free trade, public monopolies and a single tax on land':r.code[0]==='b'?`${BANDS[+r.code[1]].arch} (${BANDS[+r.code[1]].n}), ${Math.round(r.x*100)}% from the left (roughly ${Math.round(r.x*100)}% of Western voters sit to my left), most like ${ML}`:r.code==='x'?`Off the Chart: too contradictory to plot${ML?`, closest mix ${ML}`:''}`:`The Weathervane: not enough of a lean to plot, like ${ML}`;
  const SHORT=MODE==='econ'?[['Spend','Cut'],['Protect','Free trade'],['State','Market'],['Universal','National']]:[['Ukraine','Russia'],['Palestine','Israel'],['Multipolar','NATO'],['EU','Nation'],['Universal','National']];
  const QN=MODE==='econ'?'Bent Spectrum (economics)':'Bent Spectrum',QU=QUIZ_URL+(MODE==='econ'?'#economics':'');
- const T=reddit?SHORT.map(([a,b])=>({a,b})):[...RINGS,VAL],w=Math.max(...T.map(t=>t.a.length)),N=reddit?16:20;
- const bar=v=>{const k=Math.round((v+1)/2*N);return reddit?'-'.repeat(k)+'O'+'-'.repeat(N-k):'─'.repeat(k)+'●'+'─'.repeat(N-k)};
- const rows=T.map((t,k)=>`${t.a.padEnd(w)}${reddit?' ':'  '}${r.s[k]==null?'(no answer)'.padEnd(N+1):bar(r.s[k])}${reddit?' ':'  '}${t.b}`);
- if(reddit){const h=r.code==='g'?'**Henry George** (secret result)':r.code[0]==='b'?`**${BANDS[+r.code[1]].arch}** (${BANDS[+r.code[1]].n}, ${Math.round(r.x*100)}% from the left, roughly ${Math.round(r.x*100)}% of Western voters to my left; most like ${ML})`:r.code==='x'?`**Off the Chart** (too contradictory to plot${ML?`; closest mix ${ML}`:''})`:`**The Weathervane** (not enough of a lean to plot; like ${ML})`;return `${QN}: ${h}\n\n`+rows.map(l=>'    '+l).join('\n')+`\n\nTake the quiz: ${QU}\n`}
- return `${QN}: ${head}\n\n`+rows.join('\n')+`\n\nTake the quiz: ${QU}`;
+ const T=SHORT.map(([a,b])=>({a,b})),w=Math.max(...T.map(t=>t.a.length)),N=16;
+ const bar=v=>{const k=Math.round((v+1)/2*N);return '-'.repeat(k)+'O'+'-'.repeat(N-k)};
+ const rows=T.map((t,k)=>`${t.a.padEnd(w)} ${r.s[k]==null?'(no answer)'.padEnd(N+1):bar(r.s[k])} ${t.b}`);
+ const h=r.code==='g'?'**Henry George** (secret result)':r.code[0]==='b'?`**${BANDS[+r.code[1]].arch}** (${BANDS[+r.code[1]].n}, ${Math.round(r.x*100)}% from the left, roughly ${Math.round(r.x*100)}% of Western voters to my left; most like ${ML})`:r.code==='x'?`**Off the Chart** (too contradictory to plot${ML?`; closest mix ${ML}`:''})`:`**The Weathervane** (not enough of a lean to plot; like ${ML})`;
+ return `${QN}: ${h}\n\n`+rows.map(l=>'    '+l).join('\n')+`\n\nTake the quiz: ${QU}\n`
 }
-async function copyResult(btn,label,reddit){
- const txt=resultText(reddit);if(!txt)return;
+async function copyResult(btn,label){
+ const txt=resultText();if(!txt)return;
  try{await navigator.clipboard.writeText(txt);btn.textContent='Copied'}catch(e){btn.textContent='Copy failed'}
  setTimeout(()=>btn.textContent=label,1800);
 }
-$('copy').addEventListener('click',()=>copyResult($('copy'),'Copy my result',false));
-$('copyReddit').addEventListener('click',()=>copyResult($('copyReddit'),'Copy for Reddit',true));
+$('copy').addEventListener('click',()=>copyResult($('copy'),'Copy my result'));
 document.addEventListener('keydown',e=>{
  if(S.view!=='quiz')return;
  const k=e.key.toLowerCase();
