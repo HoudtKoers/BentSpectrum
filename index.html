@@ -789,7 +789,7 @@ function renderResult(r,shared){
   $('like').hidden=false;$('like').innerHTML=`${photo('Henry George')}Henry George (1839–1897) was an American economist whose <i>Progress and Poverty</i> (1879) became one of the best-selling books of its century. <a href="https://en.wikipedia.org/wiki/Henry_George" target="_blank" rel="noopener">Read about him →</a>${credit('Henry George')}`;
   $('pct').textContent=r.x!=null?`Without the secret, you'd be ${Math.round(r.x*100)}% from the left`:'';
  }else if(r.code==='x'){
-  {const F=nearestFringe(r.s);if(F){$('like').hidden=false;$('like').innerHTML=`${photo(F.n)}Your mix doesn't fit the shoe, but the well-known figure with the closest mix is <b>${F.n}</b> <small>(${F.p})</small>. ${F.w} <a id="likeAll" role="button" tabindex="0">See the figures →</a>${credit(F.n)}`;$('likeAll').onclick=()=>showFigures('result')}else $('like').hidden=true}
+  {const F=nearestFringe(r.s);if(F){$('like').hidden=false;$('like').innerHTML=`${photo(F.n)}Your mix doesn't fit the shoe, but the well-known figure with the closest mix is <b>${F.n}</b> <small>(${F.p})</small>. ${F.w} <a id="likeFringe" role="button" tabindex="0">See the figures →</a>${credit(F.n)}`;$('likeFringe').onclick=()=>showFigures('result')}else $('like').hidden=true}
   $('aBand').textContent='Your band: none';$('aName').textContent='Off the Chart';
   const names=[...RINGS,VAL].map((T,k)=>{if(r.s[k]==null||r.x==null)return null;const ex=k<K?pred(k,r.x):VX(r.x);return Math.abs(r.s[k]-ex)>=1?(k<K?T.short.replace(' · ',' vs '):'your values'):null}).filter(Boolean);
   const why=names.length>=2?` Your answers on ${names.slice(0,-1).join(', ')} and ${names[names.length-1]} would each put you somewhere else on the shoe.`:'';
@@ -999,7 +999,7 @@ const PHOTOS={
 "Dominique de Villepin": ["Dominique_de_Villepin.jpg","Marie-Lan Nguyen","CC BY 2.5","https://creativecommons.org/licenses/by/2.5","https://commons.wikimedia.org/wiki/File:Launch_Republique_Solidaire_2010-06-19_n05_(cropped).jpg"],
 "Jacques Cheminade": ["Jacques_Cheminade.jpg","Fabienkhan","CC BY-SA 2.5","https://creativecommons.org/licenses/by-sa/2.5","https://commons.wikimedia.org/wiki/File:Jacques_cheminade_22102209_(cropped).jpg"],
 "Kanye West": ["Kanye_West.jpg","David Shankbone","Public domain","","https://commons.wikimedia.org/wiki/File:Kanye_West_at_the_2009_Tribeca_Film_Festival_(crop_2).jpg"],
-"Count Binface": ["Count_Binface.jpg","Jpdfive","CC BY-SA 4.0","https://creativecommons.org/licenses/by-sa/4.0","https://commons.wikimedia.org/wiki/File:Count_Binface_(portrait_crop).jpg"]
+"Henry George": ["Henry_George.jpg","Unknown Photographer","Public domain","","https://en.wikipedia.org/wiki/File:Henry_George_c1885_retouched.jpg"],
 };
 const esc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const photo=n=>PHOTOS[n]?`<img class="pic" src="${PHOTO_DIR}${encodeURIComponent(PHOTOS[n][0])}" data-n="${esc(n)}" alt="${esc(n)}" loading="lazy">`:'';
